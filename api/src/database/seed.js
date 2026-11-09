@@ -4,7 +4,7 @@ const bcrypt = require('bcryptjs');
 const senha = bcrypt.hashSync('123456', 10);
 
 db.prepare(`
-  INSERT OR IGNORE INTO empresas (id, nome, email, senha_hash)
+  INSERT INTO empresas (id, nome, email, senha_hash)
   VALUES (1, 'TechNova Ltda', 'contato@technova.com', ?)
 `).run(senha);
 
